@@ -1,0 +1,19 @@
+# Build output
+/dist/
+/out-tsc/
+/.angular/
+*.tgz
+
+# Dependencies
+/node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

@@ -1,0 +1,30 @@
+{
+  "name": "mc-design-system-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Build workspace for @milestone-command/design-system",
+  "scripts": {
+    "build": "ng build design-system",
+    "build:watch": "ng build design-system --watch --configuration development",
+    "test": "ng test design-system --watch=false --browsers=ChromeHeadless",
+    "pack": "npm run build && cd dist/design-system && npm pack"
+  },
+  "devDependencies": {
+    "@angular/build": "^20.0.0",
+    "@angular/cli": "^20.0.0",
+    "@angular/common": "^20.0.0",
+    "@angular/compiler": "^20.0.0",
+    "@angular/compiler-cli": "^20.0.0",
+    "@angular/core": "^20.0.0",
+    "@angular/forms": "^20.0.0",
+    "@angular/platform-browser": "^20.0.0",
+    "@angular/router": "^20.0.0",
+    "@ionic/angular": "^8.0.0",
+    "ionicons": "^7.4.0",
+    "ng-packagr": "^20.0.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.6.0",
+    "typescript": "~5.8.0",
+    "zone.js": "~0.15.0"
+  }
+}

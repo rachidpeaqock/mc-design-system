@@ -1,0 +1,53 @@
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import type { RagLevel } from '../model/visual-tokens';
+
+const RAG_LABEL: Record<RagLevel, string> = {
+  green: 'On plan',
+  amber: 'Slipping',
+  red: 'Critical',
+};
+
+/**
+ * Project-health indicator: a haloed dot, optionally labelled.
+ *
+ * When unlabelled the dot still carries its meaning via `title` and an
+ * accessible label, so health is never colour-only information.
+ */
+@Component({
+  selector: 'mc-rag-bead',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <span class="rag rag--{{ level() }}" [title]="labelText()">
+      <span class="bead" aria-hidden="true"></span>
+      @if (showLabel()) {
+        <span class="lbl">{{ labelText() }}</span>
+      } @else {
+        <span class="sr-only">{{ labelText() }}</span>
+      }
+    </span>
+  `,
+  styles: [`
+    .rag { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+    .bead {
+      width: 10px; height: 10px; border-radius: 50%; flex: none;
+      box-shadow: 0 0 0 3px var(--halo, transparent);
+    }
+    .lbl { font-size: 12px; }
+
+    .rag--green .bead { background: var(--green); --halo: var(--green-bg); }
+    .rag--amber .bead { background: var(--amber); --halo: var(--amber-bg); }
+    .rag--red   .bead { background: var(--red);   --halo: var(--red-bg); }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+  `],
+})
+export class McRagBeadComponent {
+  readonly level = input<RagLevel>('green');
+  readonly showLabel = input<boolean>(false);
+
+  protected readonly labelText = computed(() => RAG_LABEL[this.level()]);
+}

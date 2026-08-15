@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: Build library
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build both entry points
+        run: npm run build
+
+      # The published surface is a contract. If an entry point stops
+      # emitting, consumers break at install time rather than here —
+      # so assert the shape of dist before it can ever be tagged.
+      - name: Verify package output
+        run: |
+          set -e
+          test -f dist/design-system/index.d.ts
+          test -f dist/design-system/shell/index.d.ts
+          test -f dist/design-system/styles/tokens.scss
+          test -f dist/design-system/styles/ionic.scss
+          node -e "
+            const p = require('./dist/design-system/package.json');
+            for (const k of ['.', './shell', './styles/*']) {
+              if (!p.exports[k]) { throw new Error('missing export: ' + k); }
+            }
+            console.log('exports OK:', Object.keys(p.exports).join(' '));
+          "

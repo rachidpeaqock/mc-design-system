@@ -1,0 +1,11 @@
+{
+  "$schema": "../../node_modules/ng-packagr/ng-package.schema.json",
+  "dest": "../../dist/design-system",
+  "assets": [
+    "./styles/tokens.scss",
+    "./styles/ionic.scss"
+  ],
+  "lib": {
+    "entryFile": "src/public-api.ts"
+  }
+}
