@@ -106,7 +106,7 @@ const KIND_HUE: Record<ActivityKind, number> = {
               <span class="eyebrow">Live · all apps</span>
             </div>
             @if (events().length === 0) {
-              <div class="notif-empty">No activity yet. Updates from the Field app appear here in real time.</div>
+              <div class="notif-empty">No activity recorded on this project yet.</div>
             }
             @for (e of events(); track e.id) {
               <div class="notif-row">
@@ -122,7 +122,15 @@ const KIND_HUE: Record<ActivityKind, number> = {
                   </div>
                   <div class="notif-meta">
                     @if (e.reason) { <mc-reason-badge [reason]="e.reason" [small]="true" /> }
-                    <span class="ago">{{ e.source === 'field' ? 'Field' : e.actor }} · {{ ago(e.at) }}</span>
+                    <!-- ⚠️ The attribution is optional, and often absent.
+                         A PM-sourced row has no display name until
+                         identity-service exists, and this used to render
+                         the separator anyway — a stray "· 12m ago" with
+                         nothing in front of it. Whoever is unknown is
+                         simply not named. -->
+                    <span class="ago">
+                      @if (attribution(e); as who) { {{ who }} · }{{ ago(e.at) }}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -228,6 +236,18 @@ export class McTopBarComponent {
   readonly notificationsOpened = output<void>();
   /** The toast was dismissed. */
   readonly pulseCleared = output<void>();
+
+  /**
+   * Who to name on a row, or null.
+   *
+   * <p>`Field` is provenance the platform always knows; a person's name is
+   * not, and will not be until identity-service lands. Returning null
+   * rather than an id keeps the row honest — a raw UUID beside "slipped 10
+   * days" is worse than no attribution, and a made-up name is worse still.
+   */
+  protected attribution(e: ActivityItem): string | null {
+    return e.source === 'field' ? 'Field' : (e.actor ?? null);
+  }
 
   protected readonly currentApp = computed(
     () => this.apps().find((a) => a.key === this.app()) ?? this.apps()[0] ?? null,
