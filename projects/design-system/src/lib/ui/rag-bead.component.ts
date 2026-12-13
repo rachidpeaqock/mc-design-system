@@ -8,7 +8,7 @@ const RAG_LABEL: Record<RagLevel, string> = {
 };
 
 /**
- * Project-health indicator: a haloed dot, optionally labelled.
+ * Project-health indicator: a haloed diamond, optionally labelled.
  *
  * When unlabelled the dot still carries its meaning via `title` and an
  * accessible label, so health is never colour-only information.
@@ -29,9 +29,11 @@ const RAG_LABEL: Record<RagLevel, string> = {
   `,
   styles: [`
     .rag { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+    /* A diamond: the product's mark for a milestone. */
     .bead {
-      width: 10px; height: 10px; border-radius: 50%; flex: none;
-      box-shadow: 0 0 0 3px var(--halo, transparent);
+      width: 9px; height: 9px; flex: none; margin: 0 2px;
+      transform: rotate(45deg);
+      box-shadow: 0 0 0 2px var(--halo, transparent);
     }
     .lbl { font-size: 12px; }
 

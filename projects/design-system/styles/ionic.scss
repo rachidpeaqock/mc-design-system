@@ -1,57 +1,77 @@
 /* ============================================================
    Ionic variable bridge
    ============================================================
-   Maps the Milestone Command palette onto the CSS custom
-   properties Ionic's own components read.
+   Maps the Driftpilot palette onto the CSS custom properties
+   Ionic's own components read.
 
    Import only if the consumer uses Ionic components:
      @use '@rachidpeaqock/design-system/styles/ionic';
 
-   Kept separate from tokens.scss on purpose — a consumer that
-   does not use Ionic should not carry Ionic's variable surface.
-
-   Hex rather than OKLCH here because Ionic derives its own
-   shades and tints from *-rgb triplets, which must agree with
-   the base value.
+   Hex rather than var() because Ionic derives its own shades
+   and tints from *-rgb triplets, which must agree with the base
+   value. One block per theme, in step with tokens.scss.
    ============================================================ */
 
-:root {
-  /* Ionic primary → command blue */
-  --ion-color-primary: #2f5fb3;
-  --ion-color-primary-rgb: 47, 95, 179;
+:root,
+[data-theme='blue'] {
+  --ion-color-primary: #1f5fd1;
+  --ion-color-primary-rgb: 31, 95, 209;
   --ion-color-primary-contrast: #ffffff;
   --ion-color-primary-contrast-rgb: 255, 255, 255;
-  --ion-color-primary-shade: #294f96;
-  --ion-color-primary-tint: #456fbb;
+  --ion-color-primary-shade: #1b54b8;
+  --ion-color-primary-tint: #356fd6;
+}
 
-  /* success / warning / danger → RAG green / amber / red */
-  --ion-color-success: #2f9e5f;
-  --ion-color-success-rgb: 47, 158, 95;
+[data-theme='slate'] {
+  --ion-color-primary: #2563eb;
+  --ion-color-primary-rgb: 37, 99, 235;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #2157cf;
+  --ion-color-primary-tint: #3b73ed;
+}
+
+[data-theme='petrol'] {
+  --ion-color-primary: #0b5563;
+  --ion-color-primary-rgb: 11, 85, 99;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #0a4b57;
+  --ion-color-primary-tint: #236673;
+}
+
+:root {
+  /* success / warning / danger → status green / amber / red (never themed) */
+  --ion-color-success: #1f8a52;
+  --ion-color-success-rgb: 31, 138, 82;
   --ion-color-success-contrast: #ffffff;
-  --ion-color-success-shade: #298a53;
-  --ion-color-success-tint: #44a86f;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #1b7948;
+  --ion-color-success-tint: #359663;
 
-  --ion-color-warning: #d9971f;
-  --ion-color-warning-rgb: 217, 151, 31;
-  --ion-color-warning-contrast: #ffffff;
-  --ion-color-warning-shade: #bf851b;
-  --ion-color-warning-tint: #dda135;
+  --ion-color-warning: #e0a019;
+  --ion-color-warning-rgb: 224, 160, 25;
+  --ion-color-warning-contrast: #17262f;
+  --ion-color-warning-contrast-rgb: 23, 38, 47;
+  --ion-color-warning-shade: #c58d16;
+  --ion-color-warning-tint: #e3aa30;
 
-  --ion-color-danger: #d0433a;
-  --ion-color-danger-rgb: 208, 67, 58;
+  --ion-color-danger: #c8321f;
+  --ion-color-danger-rgb: 200, 50, 31;
   --ion-color-danger-contrast: #ffffff;
-  --ion-color-danger-shade: #b73b33;
-  --ion-color-danger-tint: #d5564e;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #b02c1b;
+  --ion-color-danger-tint: #ce4735;
 
   /* neutrals */
-  --ion-background-color: #f7f8fa;
-  --ion-background-color-rgb: 247, 248, 250;
-  --ion-text-color: #2a2f3a;
-  --ion-text-color-rgb: 42, 47, 58;
+  --ion-background-color: #eef1f4;
+  --ion-background-color-rgb: 238, 241, 244;
+  --ion-text-color: #17262f;
+  --ion-text-color-rgb: 23, 38, 47;
 
   --ion-toolbar-background: #ffffff;
   --ion-item-background: #ffffff;
   --ion-card-background: #ffffff;
 
-  --ion-font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ion-font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }

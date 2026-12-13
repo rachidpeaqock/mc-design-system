@@ -10,3 +10,4 @@
 
 export * from './lib/activity.model';
 export * from './lib/top-bar.component';
+export * from './lib/side-nav.component';

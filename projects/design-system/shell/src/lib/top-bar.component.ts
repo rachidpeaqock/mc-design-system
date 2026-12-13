@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import {
-  IonBadge, IonButton, IonContent, IonIcon, IonItem, IonLabel, IonList, IonPopover,
+  IonBadge, IonButton, IonContent, IonIcon, IonPopover,
 } from '@ionic/angular/standalone';
 import { McReasonBadgeComponent } from '@rachidpeaqock/design-system';
 import type { ActivityItem, ActivityKind, AppLink } from './activity.model';
@@ -42,50 +42,14 @@ const KIND_HUE: Record<ActivityKind, number> = {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    IonIcon, IonButton, IonBadge, IonPopover, IonContent, IonList, IonItem, IonLabel,
+    IonIcon, IonButton, IonBadge, IonPopover, IonContent,
     McReasonBadgeComponent,
   ],
   template: `
     <header class="topbar">
-      <button type="button" class="brand" (click)="brandActivated.emit()">
-        <span class="mark">
-          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2l10 10-10 10L2 12 12 2z" fill="var(--primary)" opacity="0.16" />
-            <path d="M12 6.5l5.5 5.5L12 17.5 6.5 12 12 6.5z" fill="var(--primary)" />
-          </svg>
-        </span>
-        <span class="brand-txt">
-          <span class="brand-name">Milestone Command</span>
-          @if (sub()) { <span class="brand-sub">{{ sub() }}</span> }
-        </span>
-      </button>
-
-      <div class="sep"></div>
-
-      @if (currentApp(); as cur) {
-        <ion-button id="mc-app-switch" size="small" fill="outline">
-          <ion-icon [name]="cur.icon" slot="start"></ion-icon>
-          {{ cur.label }}
-          <ion-icon name="chevron-down" slot="end"></ion-icon>
-        </ion-button>
-        <ion-popover trigger="mc-app-switch" [dismissOnSelect]="true" side="bottom" alignment="start">
-          <ng-template>
-            <ion-content class="switcher-pop">
-              <ion-list lines="none">
-                @for (a of apps(); track a.key) {
-                  <ion-item button (click)="appSelected.emit(a.key)" [class.active]="a.key === app()">
-                    <ion-icon [name]="a.icon" slot="start" [color]="a.key === app() ? 'primary' : 'medium'"></ion-icon>
-                    <ion-label>
-                      <h3>{{ a.label }}</h3>
-                      <p>{{ a.who }}</p>
-                    </ion-label>
-                  </ion-item>
-                }
-              </ion-list>
-            </ion-content>
-          </ng-template>
-        </ion-popover>
-      }
+      <!-- The brand and app switching moved to the left menu (mc-side-nav).
+           The top bar now names the page and holds its actions. -->
+      @if (sub()) { <h1 class="title">{{ sub() }}</h1> }
 
       <div class="spacer"></div>
       <ng-content></ng-content>
@@ -103,7 +67,7 @@ const KIND_HUE: Record<ActivityKind, number> = {
           <ion-content class="notif-pop">
             <div class="notif-head">
               <span class="notif-title">Activity</span>
-              <span class="eyebrow">Live · all apps</span>
+              <span class="eyebrow">Live, from all apps</span>
             </div>
             @if (events().length === 0) {
               <div class="notif-empty">No activity recorded on this project yet.</div>
@@ -157,24 +121,17 @@ const KIND_HUE: Record<ActivityKind, number> = {
   `,
   styles: [`
     .topbar {
-      display: flex; align-items: center; gap: 16px; height: 56px; padding: 0 var(--s6);
-      background: var(--surface); border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; z-index: 30;
+      display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 8px var(--s6);
+      background: var(--surface); border-bottom: 1px solid var(--border); flex-wrap: wrap;
+      position: sticky; top: 0; z-index: 30; box-sizing: border-box;
     }
-    .brand {
-      display: flex; align-items: center; gap: 9px;
-      background: none; border: 0; padding: 0; cursor: pointer; font: inherit; text-align: left;
-    }
-    .brand:focus-visible { outline: none; box-shadow: var(--ring); border-radius: var(--r-sm); }
-    .mark { display: inline-flex; }
-    .brand-txt { line-height: 1.05; }
-    .brand-name { display: block; font-weight: 700; font-size: 14.5px; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
-    .brand-sub { display: block; font-size: 11px; color: var(--ink-3); font-weight: 600; letter-spacing: 0.02em; }
-    .sep { width: 1px; height: 26px; background: var(--border); }
+    .title { margin: 0; font-size: 18px; font-weight: 650; color: var(--ink); white-space: nowrap; }
     .spacer { flex: 1; }
 
-    .notif-btn { position: relative; }
-    .notif-badge { position: absolute; top: 2px; right: 2px; font-size: 10px; }
+    .notif-btn { position: relative; --color: var(--ink-2); --padding-start: 6px; --padding-end: 6px; margin: 0; }
+    .notif-btn ion-icon { font-size: 22px; }
+    .notif-badge { position: absolute; top: -3px; right: -5px; font-size: 10px; min-width: 18px; border-radius: 9px;
+                   box-shadow: 0 0 0 2px var(--surface); }
 
     .notif-pop { --width: 380px; }
     .notif-head { display: flex; align-items: baseline; justify-content: space-between; padding: 14px 16px 8px; }
@@ -202,7 +159,7 @@ const KIND_HUE: Record<ActivityKind, number> = {
       color: var(--primary); display: flex; align-items: center; justify-content: center;
     }
     .toast-txt { display: block; }
-    .toast-eyebrow { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--primary); }
+    .toast-eyebrow { display: block; font-size: 12px; font-weight: 600; color: var(--primary); }
     .toast-line { display: block; font-size: 13px; margin-top: 1px; color: var(--ink); }
 
     @keyframes mc-toast-up {
@@ -215,11 +172,11 @@ const KIND_HUE: Record<ActivityKind, number> = {
   `],
 })
 export class McTopBarComponent {
-  /** Key of the app currently being viewed — highlights it in the switcher. */
+  /** @deprecated Since 0.2 the app switcher lives in mc-side-nav; kept so hosts still compile. */
   readonly app = input<string>('');
-  /** Secondary line under the brand, e.g. "Dashboards". */
+  /** Page title shown at the left of the bar, e.g. "Portfolio". */
   readonly sub = input<string>('');
-  /** Apps offered in the switcher. Empty hides the switcher entirely. */
+  /** @deprecated Since 0.2, see mc-side-nav. */
   readonly apps = input<readonly AppLink[]>([]);
   /** Unread activity count for the bell badge. */
   readonly unreadCount = input<number>(0);
@@ -248,10 +205,6 @@ export class McTopBarComponent {
   protected attribution(e: ActivityItem): string | null {
     return e.source === 'field' ? 'Field' : (e.actor ?? null);
   }
-
-  protected readonly currentApp = computed(
-    () => this.apps().find((a) => a.key === this.app()) ?? this.apps()[0] ?? null,
-  );
 
   protected readonly notifLabel = computed(() => {
     const n = this.unreadCount();

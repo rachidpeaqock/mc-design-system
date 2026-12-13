@@ -26,12 +26,13 @@ const STATUS_META: Record<StatusKind, { cls: string; label: string }> = {
   `,
   styles: [`
     .chip {
-      display: inline-flex; align-items: center; gap: 6px;
-      height: 22px; padding: 0 9px; border-radius: var(--r-pill);
-      font-size: 11.5px; font-weight: 600; letter-spacing: 0.01em;
+      display: inline-flex; align-items: center; gap: 7px;
+      height: 22px; padding: 0 8px; border-radius: var(--r-sm);
+      font-size: 12px; font-weight: 600;
       white-space: nowrap; border: 1px solid transparent;
     }
-    .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+    /* Diamond, not dot: the milestone mark used across the product. */
+    .dot { width: 7px; height: 7px; flex: none; transform: rotate(45deg); }
 
     .chip--pending { background: var(--neutral-bg); color: var(--neutral-text); border-color: var(--neutral-border); }
     .chip--pending .dot { background: var(--neutral); }

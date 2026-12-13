@@ -17,3 +17,8 @@ export * from './lib/ui/status-chip.component';
 export * from './lib/ui/rag-bead.component';
 export * from './lib/ui/variance.component';
 export * from './lib/ui/reason-badge.component';
+
+export * from './lib/theme/theme';
+export * from './lib/ui/logo.component';
+export * from './lib/ui/spark.component';
+export * from './lib/ui/slip-line.component';

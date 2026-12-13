@@ -29,6 +29,14 @@ export type ActivityKind =
   | 'slipped' | 'recovered' | 'done' | 'updated'
   | 'missed' | 'atrisk' | 'created' | 'deleted' | 'rebaselined';
 
+/** One entry in the left menu. */
+export interface NavItem {
+  key: string;
+  label: string;
+  /** Optional count shown at the right, e.g. open milestones. */
+  count?: string | number;
+}
+
 /** One entry in the app switcher. */
 export interface AppLink {
   key: string;

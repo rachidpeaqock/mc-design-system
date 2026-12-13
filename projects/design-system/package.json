@@ -1,7 +1,7 @@
 {
   "name": "@rachidpeaqock/design-system",
-  "version": "0.1.0",
-  "description": "Milestone Command design system — tokens, UI primitives, and shell chrome shared by every consumer of the platform.",
+  "version": "0.2.0",
+  "description": "Driftpilot design system — tokens, UI primitives, and shell chrome shared by every consumer of the platform.",
   "license": "UNLICENSED",
   "repository": {
     "type": "git",

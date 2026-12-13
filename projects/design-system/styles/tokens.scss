@@ -1,5 +1,5 @@
 /* ============================================================
-   Milestone Command — design tokens
+   Driftpilot — design tokens
    ============================================================
    The single visual source of truth for every consumer:
    the web apps, the native mobile app, and anything added later.
@@ -7,65 +7,119 @@
    Import from a consumer's global stylesheet:
      @use '@rachidpeaqock/design-system/styles/tokens';
 
-   All colours are OKLCH except pure white, which stays #ffffff
-   so it composites predictably over any surface.
+   THEMES
+   Brand colours come from a theme, chosen with a data-theme
+   attribute on <html> (see `applyTheme` in the package):
+     blue    (default) navy menu, blue actions, sky-blue sparkles
+     slate             slate menu, blue actions, sky-blue sparkles
+     petrol            the original petrol and yellow
+   Only brand colours change with the theme. Status colours
+   (on track / at risk / late) never do: they carry meaning.
+
+   Consumers load the font themselves (Archivo, Google Fonts,
+   with the width axis: family=Archivo:wdth,wght@62..125,300..800).
    ============================================================ */
 
+:root,
+[data-theme='blue'] {
+  --nav:            #0B2545;   /* left menu, dark bands */
+  --nav-ink:        #CFDCF0;   /* text on the menu */
+  --nav-muted:      #8FA7C7;   /* secondary text on the menu */
+  --nav-dot:        #6E8DB8;   /* inactive menu markers */
+  --primary:        #1F5FD1;
+  --primary-hover:  #174BB0;
+  --primary-press:  #123D91;
+  --primary-weak:   #E3ECFC;
+  --primary-weak-2: #C9DAF8;
+  --sel:            #EEF4FE;   /* selected row */
+  --spark:          #7DD3FC;   /* AI sparkle on dark */
+  --spark-ink:      #0284C7;   /* AI sparkle on light */
+  --bar:            #93C5FD;   /* light data bar, logo slip on dark */
+  --ring:           0 0 0 3px rgb(31 95 209 / 0.28);
+}
+
+[data-theme='slate'] {
+  --nav:            #1E293B;
+  --nav-ink:        #D7DEE8;
+  --nav-muted:      #94A3B8;
+  --nav-dot:        #64748B;
+  --primary:        #2563EB;
+  --primary-hover:  #1D4ED8;
+  --primary-press:  #1E40AF;
+  --primary-weak:   #E0E9FD;
+  --primary-weak-2: #C7D7FB;
+  --sel:            #EFF4FF;
+  --spark:          #38BDF8;
+  --spark-ink:      #0284C7;
+  --bar:            #93C5FD;
+  --ring:           0 0 0 3px rgb(37 99 235 / 0.28);
+}
+
+[data-theme='petrol'] {
+  --nav:            #0A3B45;
+  --nav-ink:        #D5E5E7;
+  --nav-muted:      #A9C7CB;
+  --nav-dot:        #6F9399;
+  --primary:        #0B5563;
+  --primary-hover:  #073F49;
+  --primary-press:  #052F37;
+  --primary-weak:   #DCEBEC;
+  --primary-weak-2: #BFDADD;
+  --sel:            #F0F7F7;
+  --spark:          #F5D547;
+  --spark-ink:      #B08900;
+  --bar:            #9FD3DA;
+  --ring:           0 0 0 3px rgb(11 85 99 / 0.28);
+}
+
 :root {
-  /* ---- Brand / primary (command blue) ---- */
-  --primary:        oklch(0.50 0.13 256);
-  --primary-hover:  oklch(0.44 0.13 256);
-  --primary-press:  oklch(0.38 0.12 256);
-  --primary-weak:   oklch(0.95 0.03 256);
-  --primary-weak-2: oklch(0.90 0.05 256);
-  --on-primary:     #ffffff;
+  --on-primary: #ffffff;
 
-  /* ---- Neutrals (cool slate) ---- */
-  --bg:        oklch(0.984 0.003 256);
+  /* ---- Neutrals ---- */
+  --bg:        #EEF1F4;
   --surface:   #ffffff;
-  --surface-2: oklch(0.972 0.004 256);
-  --surface-3: oklch(0.955 0.005 256);
-  --border:    oklch(0.915 0.006 256);
-  --border-2:  oklch(0.86 0.008 256);
-  --ink:       oklch(0.28 0.02 258);
-  --ink-2:     oklch(0.46 0.018 258);
-  --ink-3:     oklch(0.60 0.014 258);
+  --surface-2: #F7F8FA;
+  --surface-3: #F1F3F6;
+  --border:    #D5DCE3;
+  --border-2:  #C5CED8;
+  --line:      #EDF0F2;   /* hairline between table rows */
+  --ink:       #17262F;
+  --ink-2:     #46555D;
+  --ink-3:     #5B6A72;   /* still 4.5:1 on white */
 
-  /* ---- RAG semantic triads ----
-     Each level carries solid / text / bg / border so a component
-     can build a tinted surface without inventing colours. */
-  --green:        oklch(0.62 0.12 152);
-  --green-text:   oklch(0.46 0.11 152);
-  --green-bg:     oklch(0.95 0.04 152);
-  --green-border: oklch(0.86 0.07 152);
+  /* ---- Status triads: solid / text / bg / border ----
+     Never themed. Text shades pass 4.5:1 on their own bg. */
+  --green:        #1F8A52;
+  --green-text:   #17663D;
+  --green-bg:     #E3F3E9;
+  --green-border: #B9E0C8;
 
-  --amber:        oklch(0.74 0.135 73);
-  --amber-text:   oklch(0.52 0.12 60);
-  --amber-bg:     oklch(0.95 0.05 75);
-  --amber-border: oklch(0.85 0.10 75);
+  --amber:        #E0A019;
+  --amber-text:   #7A4A00;
+  --amber-bg:     #FBEFD2;
+  --amber-border: #F0D48E;
 
-  --red:          oklch(0.585 0.19 27);
-  --red-text:     oklch(0.52 0.19 27);
-  --red-bg:       oklch(0.955 0.035 27);
-  --red-border:   oklch(0.87 0.09 27);
+  --red:          #C8321F;
+  --red-text:     #A3290F;
+  --red-bg:       #FBE1DC;
+  --red-border:   #F2B8AC;
 
-  /* Non-RAG neutral triad — unweighted states such as "Pending".
-     Deliberately not green: pending is not good news, it is no news. */
-  --neutral:        oklch(0.62 0.012 258);
-  --neutral-text:   oklch(0.46 0.014 258);
-  --neutral-bg:     oklch(0.955 0.004 258);
-  --neutral-border: oklch(0.88 0.006 258);
+  /* Pending is not good news, it is no news. */
+  --neutral:        #8592A0;
+  --neutral-text:   #46555D;
+  --neutral-bg:     #EDF0F2;
+  --neutral-border: #D5DCE3;
 
   /* ---- Variance direction ---- */
   --late:   var(--red-text);
-  --ahead:  oklch(0.50 0.11 240);
+  --ahead:  var(--primary);
   --onplan: var(--ink-2);
 
-  /* ---- Type ----
-     Mono is used for every date, variance and metric so digits
-     align in columns. Consumers must load the faces themselves. */
-  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  /* ---- Type ---- */
+  --font-sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* No monospace any more: figures use the same face with
+     tabular digits (.num) so columns still line up. */
+  --font-mono: var(--font-sans);
 
   /* ---- Spacing — 4px base, deliberately non-contiguous ---- */
   --su: 4px;
@@ -74,23 +128,22 @@
   --s8: calc(var(--su) * 8);  --s10: calc(var(--su) * 10); --s12: calc(var(--su) * 12);
   --s16: calc(var(--su) * 16);
 
-  /* ---- Radius ---- */
-  --r-sm: 5px;
-  --r: 8px;
-  --r-lg: 12px;
+  /* ---- Radius: small on data, larger only on touch surfaces ---- */
+  --r-sm: 4px;
+  --r: 6px;
+  --r-lg: 8px;
   --r-pill: 999px;
 
-  /* ---- Elevation ---- */
-  --sh-1: 0 1px 2px oklch(0.4 0.02 258 / 0.06), 0 1px 1px oklch(0.4 0.02 258 / 0.04);
-  --sh-2: 0 2px 4px oklch(0.4 0.02 258 / 0.06), 0 4px 12px oklch(0.4 0.02 258 / 0.07);
-  --sh-3: 0 8px 24px oklch(0.35 0.02 258 / 0.12), 0 2px 8px oklch(0.35 0.02 258 / 0.08);
-  --ring: 0 0 0 3px oklch(0.50 0.13 256 / 0.28);
+  /* ---- Elevation: borders do the work, shadows only for overlays ---- */
+  --sh-1: none;
+  --sh-2: 0 2px 8px rgb(23 38 47 / 0.08);
+  --sh-3: 0 8px 24px rgb(23 38 47 / 0.14), 0 2px 6px rgb(23 38 47 / 0.08);
 }
 
 /* ---- Utilities the primitives rely on ---- */
 .mono,
 .num {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
 
@@ -98,14 +151,37 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Sentence case, quiet. Was an all-caps tracked label. */
 .eyebrow {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--ink-3);
 }
 
 .muted {
   color: var(--ink-3);
+}
+
+/* ---- App layout: left menu + main column ----
+   <div class="mc-layout">
+     <mc-side-nav …></mc-side-nav>
+     <div class="mc-main"> <mc-top-bar …></mc-top-bar> …page… </div>
+   </div> */
+.mc-layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.mc-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+@media (max-width: 860px) {
+  .mc-layout { flex-direction: column; }
+  .mc-main { height: auto; min-height: 100vh; }
 }
