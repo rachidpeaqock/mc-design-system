@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { McI18n } from '../i18n/i18n';
 import type { StatusKind } from '../model/visual-tokens';
 
 const STATUS_META: Record<StatusKind, { cls: string; label: string }> = {
@@ -21,7 +22,7 @@ const STATUS_META: Record<StatusKind, { cls: string; label: string }> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <span class="chip chip--{{ meta().cls }}">
-      <span class="dot" aria-hidden="true"></span>{{ meta().label }}
+      <span class="dot" aria-hidden="true"></span>{{ i18n.t('mc.status.' + meta().cls) }}
     </span>
   `,
   styles: [`
@@ -48,6 +49,7 @@ const STATUS_META: Record<StatusKind, { cls: string; label: string }> = {
   `],
 })
 export class McStatusChipComponent {
+  protected readonly i18n = inject(McI18n);
   readonly status = input<StatusKind>('pending');
 
   protected readonly meta = computed(() => STATUS_META[this.status()]);

@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import {
   IonBadge, IonButton, IonContent, IonIcon, IonPopover,
 } from '@ionic/angular/standalone';
-import { McReasonBadgeComponent } from '@rachidpeaqock/design-system';
+import { McI18n, McReasonBadgeComponent } from '@rachidpeaqock/design-system';
 import type { ActivityItem, ActivityKind, AppLink } from './activity.model';
 
 const KIND_VERB: Record<ActivityKind, string> = {
@@ -66,11 +66,11 @@ const KIND_HUE: Record<ActivityKind, number> = {
         <ng-template>
           <ion-content class="notif-pop">
             <div class="notif-head">
-              <span class="notif-title">Activity</span>
-              <span class="eyebrow">Live, from all apps</span>
+              <span class="notif-title">{{ i18n.t('mc.activity.title') }}</span>
+              <span class="eyebrow">{{ i18n.t('mc.activity.sub') }}</span>
             </div>
             @if (events().length === 0) {
-              <div class="notif-empty">No activity recorded on this project yet.</div>
+              <div class="notif-empty">{{ i18n.t('mc.activity.empty') }}</div>
             }
             @for (e of events(); track e.id) {
               <div class="notif-row">
@@ -107,7 +107,7 @@ const KIND_HUE: Record<ActivityKind, number> = {
       <button type="button" class="toast" (click)="pulseCleared.emit()">
         <span class="toast-ic"><ion-icon name="phone-portrait-outline"></ion-icon></span>
         <span class="toast-txt">
-          <span class="toast-eyebrow">Live field update</span>
+          <span class="toast-eyebrow">{{ i18n.t('mc.activity.toast') }}</span>
           <span class="toast-line">
             <span><b>{{ p.title }}</b> {{ verb(p.kind) }}</span>
             @if (p.days) {
@@ -135,7 +135,7 @@ const KIND_HUE: Record<ActivityKind, number> = {
     /* Focus lands inside Ionic's shadow root; the host carries ion-focused
        (keyboard only), so the ring is drawn there as well. */
     .notif-btn.ion-focused, .notif-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--r); }
-    .notif-badge { position: absolute; top: -3px; right: -5px; font-size: 10px; min-width: 18px; border-radius: 9px;
+    .notif-badge { position: absolute; top: -3px; inset-inline-end: -5px; font-size: 10px; min-width: 18px; border-radius: 9px;
                    box-shadow: 0 0 0 2px var(--surface); }
 
     .notif-pop { --width: 380px; }
@@ -157,7 +157,7 @@ const KIND_HUE: Record<ActivityKind, number> = {
       position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 200;
       display: flex; align-items: center; gap: 10px; padding: 10px 16px;
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
-      box-shadow: var(--sh-3); cursor: pointer; font: inherit; text-align: left;
+      box-shadow: var(--sh-3); cursor: pointer; font: inherit; text-align: start;
       animation: mc-toast-up var(--dur-short) var(--ease-out);
     }
     .toast-ic {
@@ -178,6 +178,7 @@ const KIND_HUE: Record<ActivityKind, number> = {
   `],
 })
 export class McTopBarComponent {
+  protected readonly i18n = inject(McI18n);
   /** @deprecated Since 0.2 the app switcher lives in mc-side-nav; kept so hosts still compile. */
   readonly app = input<string>('');
   /** Page title shown at the left of the bar, e.g. "Portfolio". */
@@ -209,31 +210,31 @@ export class McTopBarComponent {
    * days" is worse than no attribution, and a made-up name is worse still.
    */
   protected attribution(e: ActivityItem): string | null {
-    return e.source === 'field' ? 'Field' : (e.actor ?? null);
+    return e.source === 'field' ? this.i18n.t('mc.activity.field') : (e.actor ?? null);
   }
 
   protected readonly notifLabel = computed(() => {
     const n = this.unreadCount();
-    return n > 0 ? `Activity, ${n} unread` : 'Activity';
+    return n > 0 ? this.i18n.t('mc.activity.unread', { n }) : this.i18n.t('mc.activity.title');
   });
 
-  protected verb(kind: ActivityKind): string { return KIND_VERB[kind]; }
+  protected verb(kind: ActivityKind): string { return this.i18n.has('mc.verb.' + kind) ? this.i18n.t('mc.verb.' + kind) : KIND_VERB[kind]; }
   protected icon(kind: ActivityKind): string { return KIND_ICON[kind]; }
   protected tintBg(kind: ActivityKind): string { return `oklch(0.95 0.04 ${KIND_HUE[kind]})`; }
   protected tintFg(kind: ActivityKind): string { return `oklch(0.45 0.12 ${KIND_HUE[kind]})`; }
 
   protected signed(days: number): string {
-    return `${days > 0 ? '+' : '−'}${Math.abs(days)}d`;
+    return `${days > 0 ? '+' : '−'}${this.i18n.t('mc.days', { n: Math.abs(days) }).replace(' ', '')}`;
   }
 
   /** Relative time, coarse on purpose — an activity feed is scanned, not audited. */
   protected ago(at: number): string {
     const secs = Math.max(0, Math.floor((Date.now() - at) / 1000));
-    if (secs < 60) return 'just now';
+    if (secs < 60) return this.i18n.t('mc.ago.now');
     const mins = Math.floor(secs / 60);
-    if (mins < 60) return `${mins}m ago`;
+    if (mins < 60) return this.i18n.t('mc.ago.m', { n: mins });
     const hours = Math.floor(mins / 60);
-    if (hours < 24) return `${hours}h ago`;
-    return `${Math.floor(hours / 24)}d ago`;
+    if (hours < 24) return this.i18n.t('mc.ago.h', { n: hours });
+    return this.i18n.t('mc.ago.d', { n: Math.floor(hours / 24) });
   }
 }

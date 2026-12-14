@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { McI18n } from '../i18n/i18n';
 import type { RagLevel } from '../model/visual-tokens';
 
 const RAG_LABEL: Record<RagLevel, string> = {
@@ -51,5 +52,6 @@ export class McRagBeadComponent {
   readonly level = input<RagLevel>('green');
   readonly showLabel = input<boolean>(false);
 
-  protected readonly labelText = computed(() => RAG_LABEL[this.level()]);
+  private readonly i18n = inject(McI18n);
+  protected readonly labelText = computed(() => this.i18n.has('mc.rag.' + this.level()) ? this.i18n.t('mc.rag.' + this.level()) : RAG_LABEL[this.level()]);
 }

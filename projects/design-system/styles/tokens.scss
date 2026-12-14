@@ -129,7 +129,10 @@
   --onplan: var(--ink-2);
 
   /* ---- Type ---- */
-  --font-sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Archivo has no Arabic letters: the browser takes them from IBM Plex Sans
+     Arabic glyph by glyph, so mixed lines (a plate inside an Arabic sentence)
+     keep Archivo's digits and Latin (MC-1122). */
+  --font-sans: 'Archivo', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
   /* No monospace any more: figures use the same face with
      tabular digits (.num) so columns still line up. */
   --font-mono: var(--font-sans);
@@ -208,6 +211,15 @@ p { text-wrap: pretty; }
     transition-duration: 0.01ms !important; scroll-behavior: auto !important;
   }
 }
+
+/* ---- Arabic (MC-1122) ----
+   Arabic letters sit lower and need more room between lines than Latin. */
+:root[lang='ar'] body { line-height: 1.6; }
+
+/* Numbers, plates, codes and dates stay left to right inside a right-to-left
+   page: put .ltr on the element that holds one. */
+.ltr { direction: ltr; unicode-bidi: isolate; }
+[dir='rtl'] .ltr { text-align: end; }
 
 /* ---- Utilities the primitives rely on ---- */
 .mono,

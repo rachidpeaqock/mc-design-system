@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
 import {
-  McLogoComponent, THEMES, applyTheme, currentTheme, type ThemeName,
+  McI18n, McLangPickerComponent, McLogoComponent, THEMES, applyTheme, currentTheme, type ThemeName,
 } from '@rachidpeaqock/design-system';
 import type { NavItem } from './activity.model';
 
@@ -19,9 +19,9 @@ import type { NavItem } from './activity.model';
   selector: 'mc-side-nav',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [McLogoComponent],
+  imports: [McLogoComponent, McLangPickerComponent],
   template: `
-    <nav class="side" aria-label="Main">
+    <nav class="side" [attr.aria-label]="i18n.t('mc.nav.main')">
       <button type="button" class="brand" (click)="brandActivated.emit()">
         <mc-logo [size]="28" tone="dark" />
         <span class="brand-name">{{ brand() }}</span>
@@ -46,12 +46,17 @@ import type { NavItem } from './activity.model';
       <div class="nav-spacer"></div>
       <ng-content></ng-content>
 
-      <div class="themes" role="group" aria-label="Theme">
-        <span class="themes-lbl">Theme</span>
+      <div class="themes">
+        <span class="themes-lbl">{{ i18n.t('mc.lang.label') }}</span>
+        <mc-lang-picker tone="dark" />
+      </div>
+
+      <div class="themes" role="group" [attr.aria-label]="i18n.t('mc.theme.label')">
+        <span class="themes-lbl">{{ i18n.t('mc.theme.label') }}</span>
         <div class="swatches">
           @for (t of themes; track t.name) {
             <button type="button" class="sw" [class.sw-on]="t.name === theme()"
-                    [attr.aria-pressed]="t.name === theme()" [attr.aria-label]="t.label" [title]="t.label"
+                    [attr.aria-pressed]="t.name === theme()" [attr.aria-label]="i18n.t('mc.theme.' + t.name)" [title]="i18n.t('mc.theme.' + t.name)"
                     [style.background]="'linear-gradient(135deg,' + t.swatch[0] + ' 50%,' + t.swatch[1] + ' 50%)'"
                     (click)="pick(t.name)"></button>
           }
@@ -66,11 +71,11 @@ import type { NavItem } from './activity.model';
     .side { height: 100%; box-sizing: border-box; padding: 16px 12px;
             display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
     .brand { display: flex; align-items: center; gap: 10px; padding: 4px 10px 18px; background: none; border: 0;
-             color: var(--on-nav-strong); font: inherit; cursor: pointer; text-align: left; }
+             color: var(--on-nav-strong); font: inherit; cursor: pointer; text-align: start; }
     .brand-name { font-size: var(--text-lg); font-weight: var(--w-heavy); font-stretch: 112%; letter-spacing: -0.01em; }
     .items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
     .item { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 0; border-radius: 6px;
-            background: transparent; color: var(--nav-ink); font: inherit; font-size: var(--text-md); cursor: pointer; text-align: left;
+            background: transparent; color: var(--nav-ink); font: inherit; font-size: var(--text-md); cursor: pointer; text-align: start;
             min-height: var(--control-h); transition: background-color var(--dur-micro) var(--ease-out); }
     .item:hover { background: color-mix(in srgb, var(--on-nav-strong) 7%, transparent); }
     .item.on { background: color-mix(in srgb, var(--on-nav-strong) 12%, transparent); color: var(--on-nav-strong); font-weight: var(--w-strong); }
@@ -109,6 +114,7 @@ export class McSideNavComponent {
   /** The logo was activated: the host decides what "home" means. */
   readonly brandActivated = output<void>();
 
+  protected readonly i18n = inject(McI18n);
   protected readonly themes = THEMES;
   protected readonly theme = signal<ThemeName>(currentTheme());
 
