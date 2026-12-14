@@ -1,12 +1,18 @@
-/* ============================================================
-   Form controls, once, for every app (0.4.0).
+/* Hallmark · component: form fields · genre: modern-minimal · theme: brand (Milestone Command tokens) · states: 8 · contrast: pass · redesign: restyle · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: P, a field is still a field; the argument is the drafted baseline, a ruled line you write on, in place of the soft white box with a glow */
+/* Hallmark · waive 24b: control internals (6px label gap, 30px chevron lane, option padding) are set against the 36px control height and the text, not the 4px page scale */
+/* Hallmark · answered: native select kept for keyboard and screen readers; its list is drawn by us only where the browser supports appearance: base-select (Chromium), the OS list elsewhere */
 
-   Apps used to carry their own copy of `.input` and `.select`:
-   dark outlined boxes, the browser's own arrows, ticks and spinners.
-   This is the one kit. A control is quiet until it is touched: a light
-   border and a hairline shadow at rest, a darker border on hover, the
-   brand colour and a soft halo on focus, red when the server or the
-   form says it is wrong.
+/* ============================================================
+   Form controls, once, for every app (0.5.0).
+
+   0.4.0 was a white rounded box with a pale border and a blue glow on
+   focus: correct and forgettable. 0.5.0 is a drafted field, the way a
+   form is ruled on paper: a grey well, square at the foot, standing on
+   a dark baseline. Hover darkens the well and the line. Focus turns the
+   well white and draws a sharp 1px brand frame on a 3px baseline; no
+   glow. Wrong is a red baseline on a red-tinted well. Disabled is
+   dashed, read-only is a dotted line with no well.
 
    Use it with classes, so third-party markup (Ionic) is left alone:
      <label class="field">
@@ -16,141 +22,220 @@
      </label>
    .select on a <select>, .input on <textarea>, .check / .radio /
    .switch around a checkbox, .affix around an input with a unit.
+   select.pick opts a bare select (a grid cell) into the drawn list.
    Native checkboxes and radios are restyled everywhere.
-
-   Selectors sit in :where() where they style bare elements, so an app
-   can still override one case without fighting specificity.
    ============================================================ */
 
 :root {
-  --field-border: color-mix(in srgb, var(--border-field) 48%, var(--border));
-  --field-border-hover: color-mix(in srgb, var(--border-field) 80%, var(--border));
-  --field-bg: var(--surface);
-  --field-bg-disabled: var(--surface-2);
-  --field-shadow: 0 1px 2px rgb(16 24 40 / 0.05);
-  --field-halo: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent);
-  --field-halo-error: 0 0 0 3px color-mix(in srgb, var(--red-text) 16%, transparent);
-  --field-radius: 6px;
+  --field-bg: var(--surface-3);
+  --field-bg-hover: color-mix(in srgb, var(--surface-3) 78%, var(--border));
+  --field-bg-focus: var(--surface);
+  --field-bg-error: color-mix(in srgb, var(--red-bg) 45%, var(--surface-3));
+  --field-edge: var(--border);
+  --field-base: var(--border-field);
+  --field-base-hover: var(--ink-2);
+  --field-focus: var(--primary);
+  --field-error: var(--red-text);
+  --field-radius: 4px;
+  --field-radius-base: 0px;
   --field-pad: 10px;
+  --field-chevron: var(--ink-3);
+  /* kept for apps that still read them (0.4.0) */
+  --field-border: var(--field-edge);
+  --field-border-hover: var(--field-base);
+  --field-shadow: none;
+  --field-halo: 0 0 0 2px var(--field-focus);
+  --field-halo-error: 0 0 0 2px var(--field-error);
 }
 
 /* ---- the field: label above, note or error below ---------------------- */
-.field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .label { font-size: var(--text-xs); font-weight: var(--w-strong); color: var(--ink-2); line-height: 1.3; }
 .label .req { color: var(--red-text); margin-left: 2px; }
 .label .opt { color: var(--ink-3); font-weight: var(--w-regular); margin-left: 4px; }
 .fieldnote { font-size: var(--text-xs); color: var(--ink-3); line-height: 1.4; }
 .field-error { font-size: var(--text-xs); color: var(--red-text); font-weight: var(--w-strong); line-height: 1.4; }
 
-/* ---- text, number, date, select, textarea ----------------------------- */
+/* ---- the well: text, number, date, select, textarea, affix ------------ */
+.input, .select, .affix {
+  width: 100%; min-width: 0; height: var(--control-h);
+  border: 1px solid var(--field-edge); border-bottom-color: var(--field-base);
+  border-radius: var(--field-radius) var(--field-radius) var(--field-radius-base) var(--field-radius-base);
+  background-color: var(--field-bg); color: var(--ink);
+  box-shadow: none;
+  outline: 2px solid transparent; outline-offset: -2px;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
 .input, .select {
   appearance: none;
-  width: 100%; min-width: 0; height: var(--control-h);
   padding: 0 var(--field-pad);
-  border: 1px solid var(--field-border); border-radius: var(--field-radius);
-  background-color: var(--field-bg); color: var(--ink);
-  box-shadow: var(--field-shadow);
   font-family: var(--font-sans); font-size: var(--text-md); font-weight: var(--w-regular); line-height: 1.3;
-  transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
 }
-.input.sm, .select.sm, .sm > .input, .sm > .select { height: var(--control-h-sm); font-size: var(--text-sm); padding: 0 8px; }
-textarea.input { height: auto; min-height: 84px; padding: 8px var(--field-pad); line-height: 1.5; resize: vertical; }
-.input::placeholder { color: var(--ink-3); opacity: 0.7; }
-.input:hover:not(:disabled):not(:focus), .select:hover:not(:disabled):not(:focus) { border-color: var(--field-border-hover); }
-.input:focus, .select:focus { outline: none; border-color: var(--primary); box-shadow: var(--field-shadow), var(--field-halo); }
-.input:disabled, .select:disabled, .input[readonly] {
-  background-color: var(--field-bg-disabled); color: var(--ink-3); box-shadow: none; cursor: not-allowed;
+.input.sm, .select.sm, .affix.sm, .sm > .input, .sm > .select { height: var(--control-h-sm); font-size: var(--text-sm); }
+.input.sm, .select.sm, .sm > .input, .sm > .select { padding: 0 8px; }
+textarea.input { height: auto; min-height: 6rem; padding: 8px var(--field-pad); line-height: 1.5; resize: vertical; }
+.input::placeholder { color: var(--ink-3); opacity: 0.8; }
+
+@media (hover: hover) {
+  .input:hover:not(:disabled):not(:focus):not([readonly]),
+  .select:hover:not(:disabled):not(:focus),
+  .affix:hover:not(:focus-within) {
+    background-color: var(--field-bg-hover); border-bottom-color: var(--field-base-hover);
+  }
 }
-.input[readonly] { cursor: default; }
-.input.mono { font-family: var(--font-mono); letter-spacing: 0.01em; }
+
+/* Focus: the well goes white, a sharp frame, a doubled baseline. */
+.input:focus, .select:focus, .affix:focus-within {
+  outline: 1px solid var(--field-focus); outline-offset: -1px;
+  background-color: var(--field-bg-focus);
+  border-bottom-color: var(--field-focus);
+  box-shadow: inset 0 -2px 0 var(--field-focus);
+}
+.affix > .input:focus { outline: none; }
+.affix > .input:focus { box-shadow: none; }
 
 /* Wrong: what Angular marks once touched, or what the app says. */
 .input.ng-touched.ng-invalid, .select.ng-touched.ng-invalid,
-.input[aria-invalid='true'], .select[aria-invalid='true'], .input.invalid, .select.invalid {
-  border-color: var(--red-text);
+.input[aria-invalid='true'], .select[aria-invalid='true'], .input.invalid, .select.invalid,
+.affix:has(> .input.ng-touched.ng-invalid), .affix:has(> .input.invalid), .affix:has(> .input[aria-invalid='true']) {
+  background-color: var(--field-bg-error);
+  border-bottom-color: var(--field-error);
+  box-shadow: inset 0 -1px 0 var(--field-error);
 }
 .input.ng-touched.ng-invalid:focus, .select.ng-touched.ng-invalid:focus,
-.input[aria-invalid='true']:focus, .select[aria-invalid='true']:focus, .input.invalid:focus, .select.invalid:focus {
-  box-shadow: var(--field-shadow), var(--field-halo-error);
+.input[aria-invalid='true']:focus, .select[aria-invalid='true']:focus, .input.invalid:focus, .select.invalid:focus,
+.affix:focus-within:has(> .input.ng-touched.ng-invalid), .affix:focus-within:has(> .input.invalid), .affix:focus-within:has(> .input[aria-invalid='true']) {
+  background-color: var(--field-bg-focus);
+  outline-color: var(--field-error);
+  border-bottom-color: var(--field-error);
 }
+
+/* Disabled: dimmed and dashed. Read-only: no well, a dotted line. */
+.input:disabled, .select:disabled, .affix:has(> .input:disabled) {
+  opacity: 0.55; cursor: not-allowed; border-bottom-style: dashed;
+}
+.input[readonly] {
+  background-color: transparent; border-color: transparent; border-bottom: 1px dotted var(--field-base); cursor: default;
+}
+.input.mono { font-family: var(--font-mono); letter-spacing: 0.01em; }
 
 /* Numbers line up and lose the spinners: a figure is typed, not clicked. */
 .input[type='number'] { font-variant-numeric: tabular-nums; -moz-appearance: textfield; }
 .input[type='number']::-webkit-outer-spin-button,
 .input[type='number']::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.input[type='date'], .input[type='time'], .input[type='datetime-local'] { font-variant-numeric: tabular-nums; }
 .input[type='date']::-webkit-calendar-picker-indicator,
 .input[type='time']::-webkit-calendar-picker-indicator,
-.input[type='datetime-local']::-webkit-calendar-picker-indicator { opacity: 0.5; cursor: pointer; }
-.input[type='date']:hover::-webkit-calendar-picker-indicator { opacity: 0.8; }
+.input[type='datetime-local']::-webkit-calendar-picker-indicator { opacity: 0.55; cursor: pointer; }
+.input[type='date']:hover::-webkit-calendar-picker-indicator { opacity: 0.9; }
 .input[type='search']::-webkit-search-cancel-button { cursor: pointer; }
 
-/* A thin chevron in --ink-3 (#5B6A72, the same in every theme). */
-.select {
-  padding-right: 30px; cursor: pointer; text-overflow: ellipsis;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235B6A72' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-position: right 11px center;
-  background-size: 10px 6px;
+/* ---- select: a chevron drawn from two gradients, in a token colour ----- */
+.select, select.pick {
+  padding-right: 30px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--field-chevron) 50%),
+    linear-gradient(135deg, var(--field-chevron) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%;
+  background-size: 5px 5px, 5px 5px;
   background-repeat: no-repeat;
 }
+select.pick { appearance: none; }
 .select:disabled { background-image: none; }
 .select[multiple] { height: auto; padding: 4px; background-image: none; }
 
-/* File inputs: the button looks like ours. */
+/* The list itself, where the browser lets us draw it (Chromium 135+).
+   Elsewhere the OS draws it; the select keeps its keyboard either way. */
+@supports (appearance: base-select) {
+  .select:not([multiple]), select.pick, .select:not([multiple])::picker(select), select.pick::picker(select) {
+    appearance: base-select;
+  }
+  /* The chevron moves into the browser's own icon slot, which takes its
+     own room, so a long choice stops before it instead of under it. */
+  .select:not([multiple]), select.pick {
+    display: flex; align-items: center; gap: 8px; background-image: none; padding-right: var(--field-pad);
+  }
+  .select::picker-icon, select.pick::picker-icon {
+    content: ''; display: block; flex: none; margin-left: auto; width: 9px; height: 5px;
+    background: var(--field-chevron); clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transition: rotate var(--dur-micro) var(--ease-out);
+  }
+  .select:open::picker-icon, select.pick:open::picker-icon { rotate: 180deg; }
+  .select::picker(select), select.pick::picker(select) {
+    margin-block: 4px; padding: 4px;
+    min-width: anchor-size(width); max-height: min(20rem, 60dvh);
+    border: 1px solid var(--border-2); border-radius: var(--r);
+    background: var(--surface); color: var(--ink);
+    box-shadow: var(--sh-3);
+  }
+  .select option, select.pick option {
+    display: flex; align-items: center; gap: 8px;
+    min-height: 32px; padding: 6px 10px 6px 8px; border-radius: var(--r-sm);
+    font-size: var(--text-md); line-height: 1.3; color: var(--ink); cursor: pointer;
+    transition: background-color var(--dur-micro) var(--ease-out);
+  }
+  .select option::checkmark, select.pick option::checkmark { order: 0; width: 14px; color: var(--field-focus); }
+  .select option:hover, select.pick option:hover, .select option:focus, select.pick option:focus { background: var(--sel); outline: none; }
+  .select option:focus-visible, select.pick option:focus-visible { outline: 2px solid var(--field-focus); outline-offset: -2px; }
+  .select option:checked, select.pick option:checked { background: var(--primary-weak); font-weight: var(--w-strong); }
+  .select option:disabled, select.pick option:disabled { opacity: 0.55; cursor: not-allowed; }
+}
+
+/* File inputs: the button is a quiet one of ours. */
 .input[type='file'] { height: auto; padding: 4px; font-size: var(--text-sm); color: var(--ink-2); }
 .input[type='file']::file-selector-button {
   margin-right: 10px; height: calc(var(--control-h) - 10px); padding: 0 12px;
-  border: 1px solid var(--field-border); border-radius: 5px; background: var(--surface-2); color: var(--ink);
+  border: 1px solid var(--border-2); border-radius: var(--r-sm); background: var(--surface); color: var(--ink);
   font: inherit; font-weight: var(--w-strong); cursor: pointer;
 }
 
-/* ---- an input with its unit: EUR [ 320 ] / hour ------------------------- */
-.affix {
-  display: flex; align-items: stretch; width: 100%; min-width: 0; height: var(--control-h);
-  border: 1px solid var(--field-border); border-radius: var(--field-radius);
-  background: var(--field-bg); box-shadow: var(--field-shadow);
-  transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+/* ---- an input with its unit, inside one well: EUR  320  / hour --------- */
+.affix { display: flex; align-items: stretch; }
+.affix > .input {
+  flex: 1; height: 100%; border: 0; border-radius: 0; background: transparent; box-shadow: none; outline: none;
 }
-.affix.sm { height: var(--control-h-sm); }
-.affix:hover:not(:focus-within) { border-color: var(--field-border-hover); }
-.affix:focus-within { border-color: var(--primary); box-shadow: var(--field-shadow), var(--field-halo); }
-.affix > .input { flex: 1; height: 100%; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
-.affix > .input:focus { box-shadow: none; }
+.affix > .input:hover, .affix > .input:is(.ng-invalid, .invalid, [aria-invalid='true']) { background: transparent; box-shadow: none; }
+.affix > .input:disabled { opacity: 1; cursor: not-allowed; color: var(--ink-3); }
 .affix > .input[type='number'] { text-align: right; }
 .affix > .pre, .affix > .suf {
-  display: flex; align-items: center; padding: 0 9px; flex: none;
-  font-size: var(--text-xs); font-weight: var(--w-regular); color: var(--ink-3); background: var(--surface-2); white-space: nowrap;
+  display: flex; align-items: center; flex: none; white-space: nowrap;
+  font-size: var(--text-xs); font-weight: var(--w-strong); color: var(--ink-3);
 }
-.affix > .pre { border-right: 1px solid var(--border); border-radius: 5px 0 0 5px; }
-.affix > .suf { border-left: 1px solid var(--border); border-radius: 0 5px 5px 0; }
+.affix > .pre { padding-left: var(--field-pad); }
+.affix > .suf { padding-right: var(--field-pad); }
+.affix.sm > .pre { padding-left: 8px; }
+.affix.sm > .suf { padding-right: 8px; }
 
-/* ---- checkbox and radio: drawn, not the browser's ----------------------- */
+/* ---- checkbox and radio: drawn, square-shouldered like the wells ------- */
 :where(input[type='checkbox'], input[type='radio']) {
   appearance: none; -webkit-appearance: none;
   flex: none; width: 16px; height: 16px; margin: 0;
   display: inline-grid; place-content: center; vertical-align: middle;
-  border: 1px solid var(--field-border-hover); background: var(--field-bg);
-  box-shadow: var(--field-shadow); cursor: pointer;
+  border: 1px solid var(--field-base); background: var(--surface); cursor: pointer;
   transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
 }
-:where(input[type='checkbox']) { border-radius: 4px; }
+:where(input[type='checkbox']) { border-radius: 3px; }
 :where(input[type='radio']) { border-radius: 50%; }
 :where(input[type='checkbox'])::before {
   content: ''; width: 10px; height: 10px; transform: scale(0);
   transition: transform var(--dur-micro) var(--ease-out);
-  background: var(--surface);
+  background: var(--on-primary);
   clip-path: polygon(14% 44%, 0 59%, 40% 96%, 100% 22%, 86% 8%, 38% 68%);
 }
 :where(input[type='radio'])::before {
   content: ''; width: 6px; height: 6px; border-radius: 50%; transform: scale(0);
-  transition: transform var(--dur-micro) var(--ease-out); background: var(--surface);
+  transition: transform var(--dur-micro) var(--ease-out); background: var(--on-primary);
 }
-:where(input[type='checkbox']:checked, input[type='radio']:checked) { background: var(--primary); border-color: var(--primary); }
+:where(input[type='checkbox']:checked, input[type='radio']:checked) { background: var(--field-focus); border-color: var(--field-focus); }
 :where(input[type='checkbox']:checked, input[type='radio']:checked)::before { transform: scale(1); }
-:where(input[type='checkbox']:indeterminate) { background: var(--primary); border-color: var(--primary); }
+:where(input[type='checkbox']:indeterminate) { background: var(--field-focus); border-color: var(--field-focus); }
 :where(input[type='checkbox']:indeterminate)::before { transform: scale(1); clip-path: inset(40% 10% 40% 10%); }
-:where(input[type='checkbox'], input[type='radio']):hover:not(:disabled):not(:checked) { border-color: var(--border-field); }
-:where(input[type='checkbox'], input[type='radio']):focus-visible { outline: none; box-shadow: var(--field-halo); }
-:where(input[type='checkbox'], input[type='radio']):disabled { opacity: 0.5; cursor: not-allowed; }
+@media (hover: hover) {
+  :where(input[type='checkbox'], input[type='radio']):hover:not(:disabled):not(:checked) { border-color: var(--ink-2); background: var(--field-bg); }
+}
+:where(input[type='checkbox'], input[type='radio']):focus-visible { outline: 2px solid var(--field-focus); outline-offset: 2px; }
+:where(input[type='checkbox'], input[type='radio']):active:not(:disabled) { transform: scale(0.94); }
+:where(input[type='checkbox'], input[type='radio']):disabled { opacity: 0.55; cursor: not-allowed; }
 
 .check, .radio {
   display: inline-flex; align-items: center; gap: 8px; min-height: var(--control-h-sm);
@@ -161,16 +246,19 @@ textarea.input { height: auto; min-height: 84px; padding: 8px var(--field-pad); 
 .switch { display: inline-flex; align-items: center; gap: 10px; min-height: var(--control-h-sm); font-size: var(--text-sm); color: var(--ink); cursor: pointer; }
 .switch > input[type='checkbox'] {
   width: 30px; height: 18px; border-radius: 9px; padding: 0; place-content: center start;
-  background: var(--surface-3); border-color: var(--field-border);
+  background: var(--surface-3); border-color: var(--field-base);
 }
 .switch > input[type='checkbox']::before {
-  width: 12px; height: 12px; border-radius: 50%; clip-path: none; transform: translateX(2px);
-  background: var(--surface); box-shadow: 0 1px 2px rgb(16 24 40 / 0.25);
+  width: 12px; height: 12px; border-radius: 50%; clip-path: none; transform: translateX(2px) scale(1);
+  background: var(--ink-3);
 }
-.switch > input[type='checkbox']:checked { background: var(--primary); border-color: var(--primary); }
-.switch > input[type='checkbox']:checked::before { transform: translateX(14px); }
+.switch > input[type='checkbox']:checked { background: var(--field-focus); border-color: var(--field-focus); }
+.switch > input[type='checkbox']:checked::before { transform: translateX(14px) scale(1); background: var(--on-primary); }
+.switch > input[type='checkbox']:active:not(:disabled) { transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .input, .select, .affix, :where(input[type='checkbox'], input[type='radio']),
+  .input, .select, .affix, select.pick option, .select option,
+  :where(input[type='checkbox'], input[type='radio']),
   :where(input[type='checkbox'], input[type='radio'])::before { transition: none; }
+  :where(input[type='checkbox'], input[type='radio']):active { transform: none; }
 }
