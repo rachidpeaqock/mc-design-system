@@ -35,7 +35,13 @@ Import once, in the consumer's global stylesheet:
 
 Tokens ship as **source `.scss`**, not compiled CSS, so a consumer can override values at build time rather than fighting specificity at runtime.
 
-Fonts are not bundled — load IBM Plex Sans and IBM Plex Mono yourself.
+Fonts are not bundled. Load Archivo (with its width axis) and, for Arabic, IBM Plex Sans Arabic yourself:
+
+```html
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+```
+
+Arabic letters come from Plex Sans Arabic glyph by glyph; Latin letters and digits stay Archivo. Put `.ltr` on anything that must read left to right inside an Arabic page: plates, ticket numbers, codes.
 
 ### Primitives
 
@@ -54,6 +60,28 @@ import {
 <mc-variance [value]="10" [showText]="true" />
 <mc-reason-badge [reason]="{ label: 'Weather', hue: 210 }" />
 ```
+
+### Languages (fr, ar, en)
+
+`McI18n` holds the language a person chose, kept on the device (`localStorage`, `mc.lang`), and sets `lang` and `dir` on `<html>`. Each app registers its own JSON catalogues; the design system's own words (`mc.*`) are already in. Catalogues are imported, not fetched, so a phone switches language offline.
+
+```ts
+import en from './i18n/en.json';
+import fr from './i18n/fr.json';
+import ar from './i18n/ar.json';
+import { provideMcI18n } from '@rachidpeaqock/design-system';
+
+bootstrapApplication(App, { providers: [provideMcI18n({ en, fr, ar })] });
+```
+
+```html
+{{ 'trucks.start' | t }}
+{{ 'trucks.as' | t: { name: person.name } }}
+{{ 'people.locked' | tn: count }}   <!-- picks people.locked.one / .two / .few / .many / .other -->
+<mc-lang-picker tone="dark" />        <!-- the side nav already carries one -->
+```
+
+In code, `inject(McI18n).t('key')` reads a signal, so a `computed` that calls it follows a switch. A key missing in the current language falls back to English, then to the key itself. `fmtDate`, `fmtShort` and `fmtVar` follow the language too; Arabic keeps Latin digits.
 
 ### Shell (desktop web apps only)
 

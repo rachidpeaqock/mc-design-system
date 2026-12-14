@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { fmtVar, varClass } from '../format/format';
+import { McI18n } from '../i18n/i18n';
 
 /**
  * Working-day variance against the scheduled date.
@@ -27,6 +28,7 @@ import { fmtVar, varClass } from '../format/format';
 })
 export class McVarianceComponent {
   /** Signed working days: positive is late. */
+    private readonly i18n = inject(McI18n);
   readonly value = input<number>(0);
   readonly size = input<number>(13.5);
   /** Append "late" / "ahead" for contexts without a column header. */
@@ -37,6 +39,6 @@ export class McVarianceComponent {
   protected readonly suffix = computed(() => {
     if (!this.showText()) return '';
     const v = this.value();
-    return v > 0 ? ' late' : v < 0 ? ' ahead' : '';
+        return v > 0 ? ' ' + this.i18n.t('mc.var.late') : v < 0 ? ' ' + this.i18n.t('mc.var.ahead') : '';
   });
 }

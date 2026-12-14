@@ -18,6 +18,10 @@
  */
 
 import type { VarianceDirection } from '../model/visual-tokens';
+import { currentLang, localeOf } from '../i18n/i18n';
+
+/** The day unit after a variance, per language (MC-1121). */
+const DAY_UNIT = { en: 'd', fr: 'j', ar: 'ي' } as const;
 
 const MS_DAY = 86_400_000;
 
@@ -46,6 +50,10 @@ export function addDays(isoDate: string, n: number): string {
 export function fmtDate(isoDate: string): string {
   if (!isoDate) return '—';
   const d = parseD(isoDate);
+  const lang = currentLang();
+  if (lang !== 'en') {
+    return new Intl.DateTimeFormat(localeOf(lang), { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(d);
+  }
   return `${String(d.getUTCDate()).padStart(2, '0')} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
 
@@ -59,6 +67,10 @@ export function fmtDate(isoDate: string): string {
 export function fmtShort(isoDate: string): string {
   if (!isoDate) return '—';
   const d = parseD(isoDate);
+  const lang = currentLang();
+  if (lang !== 'en') {
+    return new Intl.DateTimeFormat(localeOf(lang), { day: '2-digit', month: 'short', timeZone: 'UTC' }).format(d);
+  }
   return `${String(d.getUTCDate()).padStart(2, '0')} ${MONTHS[d.getUTCMonth()]}`;
 }
 
@@ -69,8 +81,12 @@ export function fmtShort(isoDate: string): string {
  * with positives in a tabular-figures column.
  */
 export function fmtVar(days: number): string {
-  if (days === 0) return '0 d';
-  return (days > 0 ? '+' : '−') + Math.abs(days) + ' d';
+    const lang = currentLang();
+  const unit = DAY_UNIT[lang];
+  if (days === 0) return `0 ${unit}`;
+  const n = (days > 0 ? '+' : '−') + Math.abs(days);
+  // In Arabic the sign must stay before the number: isolate it left to right.
+  return lang === 'ar' ? `\u2066${n}\u2069 ${unit}` : `${n} ${unit}`;
 }
 
 /** Which direction a variance runs, for colour selection. */

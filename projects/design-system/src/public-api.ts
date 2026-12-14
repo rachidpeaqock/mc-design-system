@@ -19,6 +19,7 @@ export * from './lib/ui/variance.component';
 export * from './lib/ui/reason-badge.component';
 
 export * from './lib/theme/theme';
+export * from './lib/i18n/i18n';
 export * from './lib/ui/logo.component';
 export * from './lib/ui/spark.component';
 export * from './lib/ui/slip-line.component';
