@@ -8,20 +8,22 @@ import type { ActivityItem, ActivityKind, AppLink } from './activity.model';
 const KIND_VERB: Record<ActivityKind, string> = {
   slipped: 'slipped', recovered: 'recovered', done: 'marked done', updated: 'updated',
   missed: 'missed', atrisk: 'flagged at risk', created: 'added', deleted: 'deleted',
-  rebaselined: 're-baselined',
+  rebaselined: 're-baselined', flagged: 'needs a look',
 };
 
+// flagged reuses flag-outline, which every host already registers for
+// `missed`: a new icon name would need each host to register it first.
 const KIND_ICON: Record<ActivityKind, string> = {
   slipped: 'alert-circle-outline', recovered: 'checkmark', done: 'checkmark',
   updated: 'create-outline', missed: 'flag-outline', atrisk: 'alert-circle-outline',
-  created: 'add', deleted: 'close', rebaselined: 'calendar-outline',
+  created: 'add', deleted: 'close', rebaselined: 'calendar-outline', flagged: 'flag-outline',
 };
 
 /** Hue per activity kind, for the row icon tint. */
 const KIND_HUE: Record<ActivityKind, number> = {
   slipped: 27, missed: 27, deleted: 27,
   recovered: 240, done: 152, created: 152,
-  updated: 256, atrisk: 73, rebaselined: 280,
+  updated: 256, atrisk: 73, rebaselined: 280, flagged: 55,
 };
 
 /**
