@@ -27,7 +27,9 @@ export interface ActivityItem {
 
 export type ActivityKind =
   | 'slipped' | 'recovered' | 'done' | 'updated'
-  | 'missed' | 'atrisk' | 'created' | 'deleted' | 'rebaselined';
+  | 'missed' | 'atrisk' | 'created' | 'deleted' | 'rebaselined'
+  /** Something the office should look at: a production exception (Sprint 29). */
+  | 'flagged';
 
 /** One entry in the left menu. */
 export interface NavItem {

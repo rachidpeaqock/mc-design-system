@@ -1,6 +1,6 @@
 {
   "name": "@rachidpeaqock/design-system",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Driftpilot design system — tokens, UI primitives, and shell chrome shared by every consumer of the platform.",
   "license": "UNLICENSED",
   "repository": {
