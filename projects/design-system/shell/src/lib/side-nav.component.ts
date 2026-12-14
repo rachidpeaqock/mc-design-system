@@ -61,26 +61,29 @@ import type { NavItem } from './activity.model';
   `,
   styles: [`
     :host { display: block; flex: none; width: 232px; background: var(--nav); color: var(--nav-ink); }
-    .side { position: sticky; top: 0; height: 100vh; box-sizing: border-box; padding: 16px 12px;
+    /* No sticky: .mc-layout is a 100vh frame and the main column scrolls,
+       so the menu simply fills the height. Only the top bar pins. */
+    .side { height: 100%; box-sizing: border-box; padding: 16px 12px;
             display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
     .brand { display: flex; align-items: center; gap: 10px; padding: 4px 10px 18px; background: none; border: 0;
-             color: #fff; font: inherit; cursor: pointer; text-align: left; }
-    .brand-name { font-size: 16px; font-weight: 700; font-stretch: 112%; letter-spacing: -0.01em; }
+             color: var(--on-nav-strong); font: inherit; cursor: pointer; text-align: left; }
+    .brand-name { font-size: var(--text-lg); font-weight: var(--w-heavy); font-stretch: 112%; letter-spacing: -0.01em; }
     .items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
     .item { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 0; border-radius: 6px;
-            background: transparent; color: var(--nav-ink); font: inherit; font-size: 14px; cursor: pointer; text-align: left; }
-    .item:hover { background: rgb(255 255 255 / 0.07); }
-    .item.on { background: rgb(255 255 255 / 0.12); color: #fff; font-weight: 600; }
+            background: transparent; color: var(--nav-ink); font: inherit; font-size: var(--text-md); cursor: pointer; text-align: left;
+            min-height: var(--control-h); transition: background-color var(--dur-micro) var(--ease-out); }
+    .item:hover { background: color-mix(in srgb, var(--on-nav-strong) 7%, transparent); }
+    .item.on { background: color-mix(in srgb, var(--on-nav-strong) 12%, transparent); color: var(--on-nav-strong); font-weight: var(--w-strong); }
     .dia { width: 7px; height: 7px; flex: none; transform: rotate(45deg); box-sizing: border-box; border: 1.5px solid var(--nav-dot); }
     .item.on .dia { border: 0; background: var(--spark); }
     .lbl { flex: 1; }
-    .count { font-size: 12px; color: var(--nav-muted); font-variant-numeric: tabular-nums; }
+    .count { font-size: var(--text-xs); color: var(--nav-muted); font-variant-numeric: tabular-nums; }
     .nav-spacer { flex: 1; }
     .themes { padding: 10px 10px 4px; display: flex; flex-direction: column; gap: 8px; }
-    .themes-lbl { font-size: 12px; color: var(--nav-muted); }
+    .themes-lbl { font-size: var(--text-xs); color: var(--nav-muted); }
     .swatches { display: flex; gap: 10px; }
-    .sw { width: 26px; height: 26px; border-radius: 50%; padding: 0; cursor: pointer; border: 2px solid rgb(255 255 255 / 0.25); }
-    .sw-on { border-color: #fff; }
+    .sw { width: 26px; height: 26px; border-radius: 50%; padding: 0; cursor: pointer; border: 2px solid color-mix(in srgb, var(--on-nav-strong) 25%, transparent); }
+    .sw-on { border-color: var(--on-nav-strong); }
     button:focus-visible { outline: 2px solid var(--spark); outline-offset: 2px; }
 
     @media (max-width: 860px) {

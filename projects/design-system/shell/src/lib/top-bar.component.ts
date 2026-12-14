@@ -79,9 +79,9 @@ const KIND_HUE: Record<ActivityKind, number> = {
                 </span>
                 <div class="notif-body">
                   <div class="notif-line">
-                    <b>{{ e.title }}</b> {{ verb(e.kind) }}
+                    <span><b>{{ e.title }}</b> {{ verb(e.kind) }}</span>
                     @if (e.days) {
-                      · <span class="num" [style.color]="e.days > 0 ? 'var(--red-text)' : 'var(--ahead)'">{{ signed(e.days) }}</span>
+                      <span class="num" [style.color]="e.days > 0 ? 'var(--red-text)' : 'var(--ahead)'">{{ signed(e.days) }}</span>
                     }
                   </div>
                   <div class="notif-meta">
@@ -92,9 +92,8 @@ const KIND_HUE: Record<ActivityKind, number> = {
                          the separator anyway — a stray "· 12m ago" with
                          nothing in front of it. Whoever is unknown is
                          simply not named. -->
-                    <span class="ago">
-                      @if (attribution(e); as who) { {{ who }} · }{{ ago(e.at) }}
-                    </span>
+                    @if (attribution(e); as who) { <span class="who">{{ who }}</span> }
+                    <span class="ago">{{ ago(e.at) }}</span>
                   </div>
                 </div>
               </div>
@@ -110,7 +109,7 @@ const KIND_HUE: Record<ActivityKind, number> = {
         <span class="toast-txt">
           <span class="toast-eyebrow">Live field update</span>
           <span class="toast-line">
-            <b>{{ p.title }}</b> {{ verb(p.kind) }}
+            <span><b>{{ p.title }}</b> {{ verb(p.kind) }}</span>
             @if (p.days) {
               <span class="num" [style.color]="p.days > 0 ? 'var(--red-text)' : 'var(--ahead)'">{{ signed(p.days) }}</span>
             }
@@ -125,24 +124,31 @@ const KIND_HUE: Record<ActivityKind, number> = {
       background: var(--surface); border-bottom: 1px solid var(--border); flex-wrap: wrap;
       position: sticky; top: 0; z-index: 30; box-sizing: border-box;
     }
-    .title { margin: 0; font-size: 18px; font-weight: 650; color: var(--ink); white-space: nowrap; }
+    .title { margin: 0; font-size: var(--text-xl); font-weight: var(--w-strong); color: var(--ink); white-space: nowrap; }
     .spacer { flex: 1; }
 
-    .notif-btn { position: relative; --color: var(--ink-2); --padding-start: 6px; --padding-end: 6px; margin: 0; }
+    .notif-btn { position: relative; --color: var(--ink-2); --padding-start: 6px; --padding-end: 6px; margin: 0;
+                 min-height: var(--control-h); min-width: var(--control-h); }
     .notif-btn ion-icon { font-size: 22px; }
+    /* Ionic draws the button inside a shadow root: the ring goes on its native part. */
+    .notif-btn::part(native):focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+    /* Focus lands inside Ionic's shadow root; the host carries ion-focused
+       (keyboard only), so the ring is drawn there as well. */
+    .notif-btn.ion-focused, .notif-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--r); }
     .notif-badge { position: absolute; top: -3px; right: -5px; font-size: 10px; min-width: 18px; border-radius: 9px;
                    box-shadow: 0 0 0 2px var(--surface); }
 
     .notif-pop { --width: 380px; }
     .notif-head { display: flex; align-items: baseline; justify-content: space-between; padding: 14px 16px 8px; }
-    .notif-title { font-weight: 700; font-size: 14px; color: var(--ink); }
+    .notif-title { font-weight: var(--w-strong); font-size: var(--text-md); color: var(--ink); }
     .notif-empty { padding: 8px 16px 18px; font-size: 13px; color: var(--ink-3); line-height: 1.5; }
     .notif-row { display: flex; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--border); }
     .notif-ic { width: 28px; height: 28px; border-radius: 8px; flex: none; display: flex; align-items: center; justify-content: center; }
     .notif-body { min-width: 0; }
-    .notif-line { font-size: 13px; color: var(--ink); }
+    .notif-line { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: var(--text-sm); color: var(--ink); }
     .notif-meta { display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
-    .ago { font-size: 11.5px; color: var(--ink-3); }
+    .who { font-size: var(--text-xs); color: var(--ink-2); }
+    .ago { font-size: var(--text-xs); color: var(--ink-3); }
 
     .switcher-pop { --width: 260px; }
     .active { --background: var(--primary-weak); }
@@ -152,15 +158,15 @@ const KIND_HUE: Record<ActivityKind, number> = {
       display: flex; align-items: center; gap: 10px; padding: 10px 16px;
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
       box-shadow: var(--sh-3); cursor: pointer; font: inherit; text-align: left;
-      animation: mc-toast-up .3s cubic-bezier(.2,.8,.2,1);
+      animation: mc-toast-up var(--dur-short) var(--ease-out);
     }
     .toast-ic {
       width: 30px; height: 30px; border-radius: 8px; flex: none; background: var(--primary-weak);
       color: var(--primary); display: flex; align-items: center; justify-content: center;
     }
     .toast-txt { display: block; }
-    .toast-eyebrow { display: block; font-size: 12px; font-weight: 600; color: var(--primary); }
-    .toast-line { display: block; font-size: 13px; margin-top: 1px; color: var(--ink); }
+    .toast-eyebrow { display: block; font-size: var(--text-xs); font-weight: var(--w-strong); color: var(--primary); }
+    .toast-line { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: var(--text-sm); margin-top: 1px; color: var(--ink); }
 
     @keyframes mc-toast-up {
       from { opacity: 0; transform: translateX(-50%) translateY(12px); }

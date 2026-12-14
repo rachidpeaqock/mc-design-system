@@ -32,10 +32,10 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
   styles: [`
     :host { display: inline-flex; flex: none; }
     .tone-dark .bar { fill: var(--bar); }
-    .tone-dark .plan { fill: var(--nav); stroke: #EAF2F1; }
+    .tone-dark .plan { fill: var(--nav); stroke: var(--nav-ink); }
     .tone-dark .spark { fill: var(--spark); }
     .tone-light .bar { fill: var(--primary); }
-    .tone-light .plan { fill: #FFFFFF; stroke: var(--primary); }
+    .tone-light .plan { fill: var(--surface); stroke: var(--primary); }
     .tone-light .spark { fill: var(--spark-ink); }
 
     .an * { transform-box: fill-box; }

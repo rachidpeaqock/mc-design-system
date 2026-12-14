@@ -1,3 +1,9 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: brand (Driftpilot, kept) · redesign: full
+ * paper: #EEF1F4 · accent: var(--primary), #1F5FD1 in the default theme · display: Archivo · body: Archivo
+ * nav: kept, the side menu approved 2026-12-12 · signature: the milestone diamond (outline planned, filled real, the bar between is the slip) · states: loading, empty, error, full
+ * axes: cool paper/one grotesk/blue · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H- E4 S4 R4 V3 · weakest: V, one face at three weights carries everything; the diamond and tabular figures do the remembering */
+
 /* ============================================================
    Driftpilot — design tokens
    ============================================================
@@ -35,7 +41,6 @@
   --spark:          #7DD3FC;   /* AI sparkle on dark */
   --spark-ink:      #0284C7;   /* AI sparkle on light */
   --bar:            #93C5FD;   /* light data bar, logo slip on dark */
-  --ring:           0 0 0 3px rgb(31 95 209 / 0.28);
 }
 
 [data-theme='slate'] {
@@ -52,7 +57,6 @@
   --spark:          #38BDF8;
   --spark-ink:      #0284C7;
   --bar:            #93C5FD;
-  --ring:           0 0 0 3px rgb(37 99 235 / 0.28);
 }
 
 [data-theme='petrol'] {
@@ -69,11 +73,17 @@
   --spark:          #F5D547;
   --spark-ink:      #B08900;
   --bar:            #9FD3DA;
-  --ring:           0 0 0 3px rgb(11 85 99 / 0.28);
 }
 
 :root {
   --on-primary: #ffffff;
+  --on-nav-strong: #ffffff;   /* the brand name and the current item on the menu */
+
+  /* The focus ring: solid, never a tint. A surface gap, then the primary,
+     5:1 or better on every surface in every theme (the old 28% glow read
+     at 1.2:1). Inputs and buttons use it as box-shadow; everything else
+     gets the outline below. */
+  --ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary);
 
   /* ---- Neutrals ---- */
   --bg:        #EEF1F4;
@@ -83,6 +93,9 @@
   --border:    #D5DCE3;
   --border-2:  #C5CED8;
   --line:      #EDF0F2;   /* hairline between table rows */
+  /* A field's edge: 3.5:1 on white, 3.1:1 on --bg. Decorative borders stay
+     --border; anything a person types into or picks from takes this. */
+  --border-field: #7D8A98;
   --ink:       #17262F;
   --ink-2:     #46555D;
   --ink-3:     #5B6A72;   /* still 4.5:1 on white */
@@ -138,6 +151,62 @@
   --sh-1: none;
   --sh-2: 0 2px 8px rgb(23 38 47 / 0.08);
   --sh-3: 0 8px 24px rgb(23 38 47 / 0.14), 0 2px 6px rgb(23 38 47 / 0.08);
+
+  /* ---- Type scale, fixed, about 1.17 a step: an app is read at arm's
+     length, so nothing is fluid and nothing is a display size. ---- */
+  --text-xs: 12px;    /* functional text: captions, counts, table meta */
+  --text-sm: 13px;    /* table cells, secondary lines */
+  --text-md: 14px;    /* body and controls */
+  --text-lg: 16px;    /* section heads, figures in a row */
+  --text-xl: 18px;    /* the page title */
+  --text-2xl: 22px;   /* a headline figure */  /* Three weights, as extremes: reading, emphasis, the figure. */
+  --w-regular: 400;
+  --w-strong: 600;
+  --w-heavy: 700;
+
+  /* ---- Controls: 32 to 40px, a 44px hit target ---- */
+  --control-h-sm: 32px;
+  --control-h: 36px;
+  --hit: 44px;
+
+  /* ---- Motion is state, never decoration ---- */
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ---- Hallmark role names, mapped onto the brand ----
+     For tools and stylesheets that speak in roles; the brand names above
+     stay the ones the apps use. */
+  --color-paper:      var(--bg);
+  --color-paper-2:    var(--surface-2);
+  --color-paper-3:    var(--surface-3);
+  --color-ink:        var(--ink);
+  --color-ink-2:      var(--ink-2);
+  --color-muted:      var(--ink-3);
+  --color-rule:       var(--border);
+  --color-accent:     var(--primary);
+  --color-accent-ink: var(--on-primary);
+  --color-focus:      var(--primary);
+  --font-display:     var(--font-sans);
+  --font-body:        var(--font-sans);
+}
+
+/* ============================================================
+   Base: what every screen gets without asking.
+   ============================================================ */
+html, body { overflow-x: clip; }
+body { -webkit-font-smoothing: antialiased; caret-color: var(--primary); }
+::selection { background: var(--primary-weak-2); color: var(--ink); }
+/* A visible ring on anything a keyboard reaches, at once, never animated.
+   Dark surfaces (the menu) set their own in the sky colour. */
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+h1, h2, h3 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+p { text-wrap: pretty; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
 }
 
 /* ---- Utilities the primitives rely on ---- */
@@ -153,8 +222,8 @@
 
 /* Sentence case, quiet. Was an all-caps tracked label. */
 .eyebrow {
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--text-xs);
+  font-weight: var(--w-strong);
   color: var(--ink-3);
 }
 
@@ -167,9 +236,13 @@
      <mc-side-nav …></mc-side-nav>
      <div class="mc-main"> <mc-top-bar …></mc-top-bar> …page… </div>
    </div> */
+/* A 100vh frame: the menu fills its column, the main column scrolls, and
+   the top bar pins inside it. One sticky element, never two stacked. */
 .mc-layout {
   display: flex;
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   background: var(--bg);
 }
 
@@ -178,10 +251,10 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  height: 100vh;
+  overflow-y: auto;
 }
 
 @media (max-width: 860px) {
-  .mc-layout { flex-direction: column; }
-  .mc-main { height: auto; min-height: 100vh; }
+  .mc-layout { flex-direction: column; height: auto; min-height: 100vh; overflow: visible; }
+  .mc-main { min-height: 100vh; overflow: visible; }
 }
