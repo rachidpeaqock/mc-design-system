@@ -37,7 +37,7 @@ import type { ReasonDisplay } from '../model/visual-tokens';
       border: 1px solid transparent; border-radius: var(--r-pill);
       padding: 2px 10px; white-space: nowrap;
     }
-    .rb--sm { font-size: 11px; padding: 1px 8px; }
+    .rb--sm { font-size: var(--text-xs); padding: 1px 8px; }
     .rb-dot { width: 6px; height: 6px; border-radius: 50%; flex: none; }
   `],
 })
