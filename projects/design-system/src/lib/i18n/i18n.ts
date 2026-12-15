@@ -34,6 +34,17 @@ export const LANGS: readonly McLangOption[] = [
   { code: 'en', label: 'English', dir: 'ltr' },
 ];
 
+/**
+ * Languages kept but not offered. Arabic is set aside for now (owner,
+ * 2026-12-15): its catalogues and right-to-left handling stay, the picker
+ * leaves it out, and a device that had chosen it falls back to the browser's
+ * language or English. Empty this list to offer it again.
+ */
+const SET_ASIDE: readonly McLang[] = ['ar'];
+
+/** The languages a person can pick. */
+export const OFFERED_LANGS: readonly McLangOption[] = LANGS.filter((l) => !SET_ASIDE.includes(l.code));
+
 /** A flat catalogue: key to sentence. `{name}` is replaced by a parameter. */
 export type McCatalogue = Readonly<Record<string, string>>;
 export type McCatalogues = Partial<Record<McLang, McCatalogue>>;
@@ -42,7 +53,7 @@ const KEY = 'mc.lang';
 const FALLBACK: McLang = 'en';
 
 function isLang(v: unknown): v is McLang {
-  return LANGS.some((l) => l.code === v);
+  return OFFERED_LANGS.some((l) => l.code === v);
 }
 
 /** The saved language; else the browser's, when it is one of ours; else English. */
@@ -50,6 +61,8 @@ export function savedLang(): McLang {
   try {
     const v = globalThis.localStorage?.getItem(KEY);
     if (isLang(v)) return v;
+    // A language set aside: forget it, so the boot screen stops using it too.
+    if (v) globalThis.localStorage?.removeItem(KEY);
   } catch { /* no storage: fall through */ }
   const nav = (globalThis.navigator?.languages ?? [globalThis.navigator?.language ?? '']).map((l) => (l || '').slice(0, 2));
   return nav.find(isLang) ?? FALLBACK;
@@ -224,5 +237,5 @@ export class McTranslateCountPipe implements PipeTransform {
 export class McLangPickerComponent {
   readonly tone = input<'dark' | 'light'>('light');
   protected readonly i18n = inject(McI18n);
-  protected readonly langs = LANGS;
+  protected readonly langs = OFFERED_LANGS;
 }
